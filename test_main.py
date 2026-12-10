@@ -12,7 +12,8 @@ from main import ArtCollection, Artwork, CommandProcessor, Painting, Sculpture
 class ArtworkTests(unittest.TestCase):
     def test_base_class_is_abstract(self):
         with self.assertRaises(TypeError):
-            Artwork("Название", 2000)
+            # Проверяем запрет на создание экземпляра абстрактного класса.
+            Artwork("Название", 2000)  # type: ignore[abstract]
 
     def test_both_subclasses_share_base(self):
         for item in [
@@ -27,10 +28,13 @@ class ArtworkTests(unittest.TestCase):
             (Painting, (" ", 2000, "Автор")),
             (Painting, ("Этюд", 2000, "")),
             (Sculpture, ("Фигура", 2000, " ")),
-            (Sculpture, ("Фигура", 2000.5, "глина")),
         ]:
             with self.subTest(arguments=arguments), self.assertRaises(ValueError):
                 constructor(*arguments)
+
+        # Намеренно передаём год неверного типа и проверяем ValueError.
+        with self.assertRaises(ValueError):
+            Sculpture("Фигура", 2000.5, "глина")  # type: ignore[arg-type]
 
 
 class CommandTests(unittest.TestCase):
