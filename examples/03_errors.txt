@@ -1,0 +1,10 @@
+ADD painting "Без года" нечисло "Автор"
+ADD photo "Фото" 2000 "Автор"
+ADD sculpture "" 2000 "камень"
+REM year <> 2000
+REM unknown == "текст"
+PRINT extra
+ADD painting "Незакрытая кавычка 2000 "Автор"
+ADD sculpture "Фигура" 2000 "камень"
+REM year == ошибка
+PRINT

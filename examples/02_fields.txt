@@ -1,0 +1,13 @@
+# Удаляются ВСЕ совпадающие объекты
+ADD sculpture "Фигура A" 2000 "бронза"
+ADD sculpture "Фигура B" 2001 "бронза"
+ADD painting "Этюд" 2001 "Анна"
+ADD painting "Пейзаж" 2002 "Борис"
+REM material == "бронза"
+PRINT
+# У скульптуры нет artist: она бы не попала даже под !=
+REM artist != "Анна"
+PRINT
+REM title == "Этюд"
+PRINT
+REM type == sculpture

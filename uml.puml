@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class Artwork {
+  +title: str
+  +year: int
+  {abstract} +kind: str
+  {abstract} +describe(): str
+}
+class Painting {
+  +artist: str
+  +kind: str
+  +describe(): str
+}
+class Sculpture {
+  +material: str
+  +kind: str
+  +describe(): str
+}
+class ArtCollection {
+  -_items: list[Artwork]
+  +add(artwork: Artwork): None
+  +remove(field: str, operation: str, value: str): int
+  +render(): str
+}
+class CommandProcessor {
+  +collection: ArtCollection
+  +execute(line: str): str or None
+  +process_file(path: Path): int
+}
+Artwork <|-- Painting
+Artwork <|-- Sculpture
+ArtCollection "1" o-- "0..*" Artwork : хранит
+CommandProcessor --> "1" ArtCollection : использует
+@enduml
