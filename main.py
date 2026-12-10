@@ -139,7 +139,7 @@ class CommandProcessor:
             kind, title, year_text, detail = arguments
             year = parse_year(year_text)
             if kind == "painting":
-                artwork = Painting(title, year, detail)
+                artwork: Artwork = Painting(title, year, detail)
             elif kind == "sculpture":
                 artwork = Sculpture(title, year, detail)
             else:
