@@ -1,9 +1,9 @@
-from abc import ABC, abstractmethod
-from pathlib import Path
 import operator
 import re
 import shlex
 import sys
+from abc import ABC, abstractmethod
+from pathlib import Path
 
 
 class Artwork(ABC):
@@ -149,7 +149,10 @@ class CommandProcessor:
 
         if command == "REM":
             if len(arguments) != 3:
-                raise ValueError('Формат: REM поле оператор значение; например REM year < 1900')
+                raise ValueError(
+                    'Формат: REM поле оператор значение; '
+                    'например REM year < 1900'
+                )
             removed = self.collection.remove(*arguments)
             return f"Удалено объектов: {removed}"
 

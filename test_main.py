@@ -1,12 +1,12 @@
 """Проверки поведения. Запуск: python -m unittest -v."""
 
+import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
-from main import Artwork, Painting, Sculpture, ArtCollection, CommandProcessor
+from main import ArtCollection, Artwork, CommandProcessor, Painting, Sculpture
 
 
 class ArtworkTests(unittest.TestCase):
@@ -15,7 +15,10 @@ class ArtworkTests(unittest.TestCase):
             Artwork("Название", 2000)
 
     def test_both_subclasses_share_base(self):
-        for item in [Painting("Этюд", 2000, "Анна"), Sculpture("Фигура", 2001, "глина")]:
+        for item in [
+            Painting("Этюд", 2000, "Анна"),
+            Sculpture("Фигура", 2001, "глина"),
+        ]:
             self.assertIsInstance(item, Artwork)
             self.assertIn(item.title, item.describe())
 
@@ -49,14 +52,21 @@ class CommandTests(unittest.TestCase):
         result = self.execute('PRINT')
         self.assertIn('художник: Имя Фамилия', result)
         self.assertIn('материал: белый мрамор', result)
-        self.assertLess(result.index('Название с пробелами'), result.index('Другая работа'))
+        self.assertLess(
+            result.index('Название с пробелами'), result.index('Другая работа')
+        )
 
     def test_all_six_numeric_operators(self):
-        for operation, count in [('==', 1), ('!=', 2), ('<', 1), ('<=', 2), ('>', 1), ('>=', 2)]:
+        for operation, count in [
+            ('==', 1), ('!=', 2), ('<', 1), ('<=', 2), ('>', 1), ('>=', 2),
+        ]:
             with self.subTest(operation=operation):
                 self.setUp()
                 self.seed()
-                self.assertEqual(self.execute(f'REM year {operation} 2000'), f'Удалено объектов: {count}')
+                self.assertEqual(
+                    self.execute(f'REM year {operation} 2000'),
+                    f'Удалено объектов: {count}',
+                )
                 result = self.execute('PRINT')
                 expected_names = {
                     '==': ['Первая', 'Третья'], '!=': ['Вторая'],
@@ -73,14 +83,18 @@ class CommandTests(unittest.TestCase):
             with self.subTest(condition=condition):
                 self.setUp()
                 self.seed()
-                self.assertEqual(self.execute('REM ' + condition), f'Удалено объектов: {count}')
+                self.assertEqual(
+                    self.execute('REM ' + condition), f'Удалено объектов: {count}'
+                )
 
     def test_missing_field_is_not_a_match_even_for_not_equal(self):
         self.seed()
         self.assertEqual(self.execute('REM artist != "Анна"'), 'Удалено объектов: 1')
         self.assertIn('Третья', self.execute('PRINT'))
         self.assertIn('Первая', self.execute('PRINT'))
-        self.assertEqual(self.execute('REM material != "камень"'), 'Удалено объектов: 1')
+        self.assertEqual(
+            self.execute('REM material != "камень"'), 'Удалено объектов: 1'
+        )
         self.assertIn('Первая', self.execute('PRINT'))
 
     def test_adjacent_duplicate_matches_are_all_deleted(self):
@@ -128,7 +142,10 @@ class CommandTests(unittest.TestCase):
     def test_utf8_bom_file_continues_after_error(self):
         with TemporaryDirectory(dir=Path(__file__).parent) as directory:
             path = Path(directory) / 'команды.txt'
-            path.write_text('WRONG\nADD painting "Этюд" 2000 "Анна"\nPRINT\n', encoding='utf-8-sig')
+            path.write_text(
+                'WRONG\nADD painting "Этюд" 2000 "Анна"\nPRINT\n',
+                encoding='utf-8-sig',
+            )
             output = StringIO()
             with redirect_stdout(output):
                 errors = self.processor.process_file(path)
