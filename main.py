@@ -125,6 +125,18 @@ class CommandProcessor:
     def __init__(self, collection: ArtCollection):
         self.collection = collection
 
+    def _parse_add(self, arguments: list[str]) -> Artwork:
+        """Проверяет аргументы ADD и создаёт произведение."""
+        if len(arguments) != 4:
+            raise ValueError('Формат: ADD тип "название" год "художник/материал"')
+        kind, title, year_text, detail = arguments
+        year = parse_year(year_text)
+        if kind == "painting":
+            return Painting(title, year, detail)
+        if kind == "sculpture":
+            return Sculpture(title, year, detail)
+        raise ValueError("Тип ADD: painting или sculpture")
+
     def execute(self, line: str) -> str | None:
         # shlex сохраняет слова в кавычках как один аргумент.
         parts = shlex.split(line, comments=True, posix=True)
@@ -134,16 +146,7 @@ class CommandProcessor:
         arguments = parts[1:]
 
         if command == "ADD":
-            if len(arguments) != 4:
-                raise ValueError('Формат: ADD тип "название" год "художник/материал"')
-            kind, title, year_text, detail = arguments
-            year = parse_year(year_text)
-            if kind == "painting":
-                artwork: Artwork = Painting(title, year, detail)
-            elif kind == "sculpture":
-                artwork = Sculpture(title, year, detail)
-            else:
-                raise ValueError("Тип ADD: painting или sculpture")
+            artwork = self._parse_add(arguments)
             self.collection.add(artwork)
             return "Добавлено: " + artwork.describe()
 
